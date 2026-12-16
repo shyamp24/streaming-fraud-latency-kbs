@@ -55,6 +55,10 @@ def numeric_to_int_string(series):
 
 
 def main():
+    sanity_perfect = "--sanity-perfect" in sys.argv
+    resp_rate = 1.0 if sanity_perfect else RESPONSE_RATE
+    noise_rate = 0.0 if sanity_perfect else NOISE_RATE
+
     t0 = time.time()
     os.makedirs("out/results", exist_ok=True)
     os.makedirs("out/predictions", exist_ok=True)
@@ -144,8 +148,8 @@ def main():
     assert np.array_equal(routed_mask[val_end:], npz["mask_te_RT-DCT_Expected-Loss_q0p10"]), "routing mask mismatch!"
 
     rng = np.random.RandomState(2026)
-    responded = routed_mask & (rng.rand(n_total) < RESPONSE_RATE)
-    flipped = responded & (rng.rand(n_total) < NOISE_RATE)
+    responded = routed_mask if sanity_perfect else (routed_mask & (rng.rand(n_total) < resp_rate))
+    flipped = np.zeros(n_total, dtype=bool) if sanity_perfect else (responded & (rng.rand(n_total) < noise_rate))
 
     Y_obs = Y.copy()
     Y_obs[flipped] = 1 - Y_obs[flipped]
@@ -215,6 +219,11 @@ def main():
 
     p_bar = np.mean(seed_preds, axis=0)
     tau_bar = float(np.mean(seed_taus))
+    if sanity_perfect:
+        _, _, ens_cost = evaluate_cost(y_te, p_bar, amts_te, tau_bar)
+        ens_auc = float(roc_auc_score(y_te, p_bar))
+        print(f"SANITY (100% Resp / 0% Noise): Ensemble Cost=${ens_cost:,.2f}, Ensemble AUC={ens_auc:.6f}")
+        return
     pred_save["noisy_rtdct_q10_ens_p_te"] = p_bar.astype(np.float32)
     pred_save["noisy_rtdct_q10_ens_tau_bar"] = np.float64(tau_bar)
     np.savez_compressed("out/predictions/noisy_channel_sensitivity_predictions.npz", **pred_save)

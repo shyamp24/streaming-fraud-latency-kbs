@@ -38,10 +38,14 @@ def format_p_floor(p):
 
 def main():
     families = [
-        ("Family A: Latency Decay", "Pre-specified", "out/results/fine_grained_latency_bootstrap_10k_unified.csv", None),
-        ("Family B: Embargo & Recency Controls", "Pre-specified", "out/results/embargo_controls_bootstrap_10k.csv", None),
-        ("Family C: RT-DCT Triage & Weighting", "Post-hoc (after exploratory runs)", "out/results/risk_targeted_triage_bootstrap_10k.csv", None),
-        ("Family D: Multi-Model (LightGBM & CatBoost)", "Post-hoc (after exploratory runs)", "out/results/multimodel_393_bootstrap_10k.csv", "model_family"),
+        ("Family A: Latency Decay", "Fixed in earlier version", ["out/results/fine_grained_latency_bootstrap_10k_unified.csv"], None),
+        ("Family B: Embargo & Recency Controls", "Defined during revision (exploratory)", ["out/results/embargo_controls_bootstrap_10k.csv"], None),
+        ("Family C: RT-DCT Triage, Baselines & Noisy Channel", "Defined during revision (exploratory)", [
+            "out/results/risk_targeted_triage_bootstrap_10k.csv",
+            "out/results/rtdct_vs_uncertainty_bootstrap_10k.csv",
+            "out/results/noisy_channel_sensitivity_bootstrap_10k.csv",
+        ], None),
+        ("Family D: Multi-Model (LightGBM & CatBoost)", "Defined during revision (exploratory)", ["out/results/multimodel_393_bootstrap_10k.csv"], "model_family"),
     ]
 
     all_rows = []
@@ -49,12 +53,12 @@ def main():
     print("CODE-DERIVED HOLM-BONFERRONI ADJUSTMENT ACROSS ALL FAMILIES")
     print("=" * 80)
 
-    for fam_name, origin, csv_path, prefix_col in families:
-        df = pd.read_csv(csv_path)
+    for fam_name, origin, csv_paths, prefix_col in families:
+        df = pd.concat([pd.read_csv(p) for p in csv_paths], ignore_index=True)
         n_comparisons = len(df)
         m_tests = n_comparisons * 2  # ROC-AUC + Operational Cost per comparison
         print(f"\n{fam_name} [{origin}]")
-        print(f"  Source: {csv_path} -> {n_comparisons} comparisons x 2 metrics = {m_tests} tests")
+        print(f"  Source: {', '.join(csv_paths)} -> {n_comparisons} comparisons x 2 metrics = {m_tests} tests")
 
         raw_p = []
         meta = []
