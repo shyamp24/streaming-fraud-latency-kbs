@@ -1,0 +1,86 @@
+================================================================================
+TRAINING-SET EMBARGO & RANDOM-DROP CONTROLS (IEEE-CIS 393 PIPELINE)
+================================================================================
+
+Building feature matrix for delay=None...
+
+--- Running No-Fraud-Hist (Full) ---
+  Seed 42 (rows=413,378, frauds=14,538): AUC=0.8832, PR=0.4856, Cost=$400,894, tau*=0.4145
+  Seed 43 (rows=413,378, frauds=14,538): AUC=0.8835, PR=0.4901, Cost=$395,226, tau*=0.3966
+  Seed 44 (rows=413,378, frauds=14,538): AUC=0.8822, PR=0.4859, Cost=$401,323, tau*=0.4505
+
+--- Running No-Fraud-Hist (7d Embargoed) ---
+  Seed 42 (rows=391,716, frauds=13,461): AUC=0.8687, PR=0.4728, Cost=$404,145, tau*=0.3786
+  Seed 43 (rows=391,716, frauds=13,461): AUC=0.8700, PR=0.4764, Cost=$414,534, tau*=0.4235
+  Seed 44 (rows=391,716, frauds=13,461): AUC=0.8692, PR=0.4750, Cost=$414,253, tau*=0.3786
+
+--- Running No-Fraud-Hist (7d Random-Drop) ---
+  Seed 42 (rows=391,716, frauds=13,811): AUC=0.8801, PR=0.4866, Cost=$394,463, tau*=0.3606
+  Seed 43 (rows=391,716, frauds=13,803): AUC=0.8792, PR=0.4869, Cost=$396,735, tau*=0.3786
+  Seed 44 (rows=391,716, frauds=13,789): AUC=0.8783, PR=0.4863, Cost=$402,052, tau*=0.4145
+
+--- Running No-Fraud-Hist (30d Embargoed) ---
+  Seed 42 (rows=314,882, frauds=10,655): AUC=0.8484, PR=0.4397, Cost=$458,225, tau*=0.3876
+  Seed 43 (rows=314,882, frauds=10,655): AUC=0.8500, PR=0.4373, Cost=$460,103, tau*=0.3067
+  Seed 44 (rows=314,882, frauds=10,655): AUC=0.8499, PR=0.4420, Cost=$461,788, tau*=0.4145
+
+--- Running No-Fraud-Hist (30d Random-Drop) ---
+  Seed 42 (rows=314,882, frauds=11,111): AUC=0.8787, PR=0.4869, Cost=$405,693, tau*=0.4235
+  Seed 43 (rows=314,882, frauds=11,132): AUC=0.8789, PR=0.4812, Cost=$418,407, tau*=0.3876
+  Seed 44 (rows=314,882, frauds=11,137): AUC=0.8812, PR=0.4797, Cost=$414,590, tau*=0.4056
+
+Building feature matrix for delay=7...
+
+--- Running D=7d (Embargoed) ---
+  Seed 42 (rows=391,716, frauds=13,461): AUC=0.8749, PR=0.4793, Cost=$418,598, tau*=0.4145
+  Seed 43 (rows=391,716, frauds=13,461): AUC=0.8740, PR=0.4766, Cost=$419,636, tau*=0.3606
+  Seed 44 (rows=391,716, frauds=13,461): AUC=0.8739, PR=0.4823, Cost=$413,646, tau*=0.3606
+
+--- Running D=7d (Random-Drop) ---
+  Seed 42 (rows=391,716, frauds=13,811): AUC=0.8813, PR=0.4875, Cost=$403,219, tau*=0.4505
+  Seed 43 (rows=391,716, frauds=13,803): AUC=0.8831, PR=0.4961, Cost=$412,339, tau*=0.4415
+  Seed 44 (rows=391,716, frauds=13,789): AUC=0.8796, PR=0.4903, Cost=$414,079, tau*=0.3876
+
+Building feature matrix for delay=30...
+
+--- Running D=30d (Embargoed) ---
+  Seed 42 (rows=314,882, frauds=10,655): AUC=0.8484, PR=0.4397, Cost=$457,402, tau*=0.3876
+  Seed 43 (rows=314,882, frauds=10,655): AUC=0.8548, PR=0.4435, Cost=$454,835, tau*=0.3336
+  Seed 44 (rows=314,882, frauds=10,655): AUC=0.8498, PR=0.4410, Cost=$462,791, tau*=0.3606
+
+--- Running D=30d (Random-Drop) ---
+  Seed 42 (rows=314,882, frauds=11,111): AUC=0.8773, PR=0.4847, Cost=$411,034, tau*=0.3696
+  Seed 43 (rows=314,882, frauds=11,132): AUC=0.8773, PR=0.4752, Cost=$423,963, tau*=0.4685
+  Seed 44 (rows=314,882, frauds=11,137): AUC=0.8805, PR=0.4818, Cost=$411,144, tau*=0.4145
+
+Verifying B=20 sequential vs. joblib parallel paired bootstrap determinism...
+[PASS] B=20 sequential vs. parallel bitwise identical across all 10 paired comparisons.
+
+Running full B=10,000 paired clustered bootstrap...
+
+=== SIDE-BY-SIDE ESTIMATOR SUMMARY (PER-SEED MEAN vs ENSEMBLE) ===
+                      condition  train_rows  per_seed_cost_mean  per_seed_cost_std  ensemble_cost  ensemble_auc
+           No-Fraud-Hist (Full)      413378       399147.635417        3402.763721   396936.18750      0.884162
+   No-Fraud-Hist (7d Embargoed)      391716       410977.031250        5918.567729   406779.75000      0.870385
+ No-Fraud-Hist (7d Random-Drop)      391716       397750.281250        3895.096486   393574.28125      0.882002
+  No-Fraud-Hist (30d Embargoed)      314882       460038.666667        1782.492545   453516.37500      0.850625
+No-Fraud-Hist (30d Random-Drop)      314882       412896.718750        6524.172740   402981.53125      0.883270
+               D=7d (Embargoed)      391716       417293.333333        3200.805966   420764.18750      0.875514
+             D=7d (Random-Drop)      391716       409878.750000        5832.917045   407335.96875      0.883728
+              D=30d (Embargoed)      314882       458342.458333        4060.422173   452304.03125      0.852561
+            D=30d (Random-Drop)      314882       415380.427083        7432.981139   411726.15625      0.882394
+
+=== 10K PAIRED BOOTSTRAP (ENSEMBLE ESTIMATOR) ===
+                                                      comparison  d_auc_pt  d_auc_ci_low  d_auc_ci_high  p_val_auc   d_pr_pt   d_cost_pt  d_cost_ci_low  d_cost_ci_high  p_val_cost  per_seed_cost_diff
+            No-Fraud-Hist (7d Embargoed) vs No-Fraud-Hist (Full) -0.013778     -0.032916      -0.002812     0.0004 -0.012497  9843.56250    -522.690625    21668.017187      0.0652        11829.395833
+          No-Fraud-Hist (7d Random-Drop) vs No-Fraud-Hist (Full) -0.002160     -0.004968       0.000029     0.0538 -0.000243 -3361.90625  -12058.417969     4280.348437      0.4252        -1397.354167
+  No-Fraud-Hist (7d Embargoed) vs No-Fraud-Hist (7d Random-Drop) -0.011617     -0.030986       0.000101     0.0534 -0.012254 13205.46875    1290.034375    27314.352344      0.0248        13226.750000
+                          D=7d (Embargoed) vs D=7d (Random-Drop) -0.008214     -0.026159       0.003026     0.2746 -0.012585 13428.21875     444.326563    28079.586719      0.0414         7414.583333
+                D=7d (Embargoed) vs No-Fraud-Hist (7d Embargoed)  0.005129      0.001686       0.009171     0.0020  0.004608 13984.43750    2419.038281    27258.306250      0.0144         6316.302083
+           No-Fraud-Hist (30d Embargoed) vs No-Fraud-Hist (Full) -0.033537     -0.055858      -0.017281     0.0000 -0.048156 56580.18750   22792.665625   101444.849219      0.0000        60891.031250
+         No-Fraud-Hist (30d Random-Drop) vs No-Fraud-Hist (Full) -0.000893     -0.003999       0.001993     0.5618 -0.002510  6045.34375   -3089.242969    16124.294531      0.2062        13749.083333
+No-Fraud-Hist (30d Embargoed) vs No-Fraud-Hist (30d Random-Drop) -0.032644     -0.054703      -0.016535     0.0000 -0.045645 50534.84375   17397.346875    95458.507031      0.0000        47141.947917
+                        D=30d (Embargoed) vs D=30d (Random-Drop) -0.029834     -0.051139      -0.014228     0.0000 -0.040932 40577.87500    8985.955469    83925.291406      0.0074        42962.031250
+              D=30d (Embargoed) vs No-Fraud-Hist (30d Embargoed)  0.001935     -0.000092       0.004125     0.0638  0.002636 -1212.34375   -7350.323438     5573.156250      0.6912        -1696.208333
+
+Completed in 5751.5s.

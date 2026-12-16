@@ -1,0 +1,113 @@
+================================================================================
+RISK-TARGETED DUAL-CHANNEL TRIAGE (RT-DCT) WITH .NPZ & COST GRID
+================================================================================
+Computing Stage-1 No-Fraud-Hist routing scores (5-fold OOF on train)...
+Stage-1 NFH Val tau*=0.4145, Test AUC=0.8832
+
+--- Running Anchor: No-Fraud-Hist ---
+  [No-Fraud-Hist] Per-seed Cost=$399,148, Ensemble Cost=$396,936, Ensemble AUC=0.8842
+
+--- Running Delay-Aware Sample Weighting (D=30d) ---
+  [D=30d (Standard)] Per-seed Cost=$407,341, Ensemble Cost=$401,704, Ensemble AUC=0.8833
+  [D=30d (Recency-Weighted)] Per-seed Cost=$409,162, Ensemble Cost=$409,021, Ensemble AUC=0.8821
+
+=== Triage Budget q = 10% ===
+  Policy Random (q=0.10): test fast N=11,714 (0.099), fraud capture=0.102
+  [Random (q=0.10)] Per-seed Cost=$404,188, Ensemble Cost=$403,494, Ensemble AUC=0.8854
+  Policy Amount-Top (q=0.10): test fast N=11,574 (0.098), fraud capture=0.136
+  [Amount-Top (q=0.10)] Per-seed Cost=$388,477, Ensemble Cost=$385,596, Ensemble AUC=0.8850
+  Policy Uncertainty-Top (q=0.10): test fast N=14,580 (0.123), fraud capture=0.322
+  [Uncertainty-Top (q=0.10)] Per-seed Cost=$382,795, Ensemble Cost=$375,842, Ensemble AUC=0.8853
+  Policy RT-DCT Expected-Loss (q=0.10): test fast N=13,154 (0.111), fraud capture=0.500
+  [RT-DCT Expected-Loss (q=0.10)] Per-seed Cost=$378,070, Ensemble Cost=$370,870, Ensemble AUC=0.8875
+
+=== Triage Budget q = 25% ===
+  Policy Random (q=0.25): test fast N=29,493 (0.250), fraud capture=0.258
+  [Random (q=0.25)] Per-seed Cost=$403,529, Ensemble Cost=$402,368, Ensemble AUC=0.8922
+  Policy Amount-Top (q=0.25): test fast N=29,109 (0.246), fraud capture=0.281
+  [Amount-Top (q=0.25)] Per-seed Cost=$377,128, Ensemble Cost=$372,844, Ensemble AUC=0.8912
+  Policy Uncertainty-Top (q=0.25): test fast N=35,253 (0.298), fraud capture=0.487
+  [Uncertainty-Top (q=0.25)] Per-seed Cost=$371,419, Ensemble Cost=$370,972, Ensemble AUC=0.8898
+  Policy RT-DCT Expected-Loss (q=0.25): test fast N=32,977 (0.279), fraud capture=0.779
+  [RT-DCT Expected-Loss (q=0.25)] Per-seed Cost=$368,599, Ensemble Cost=$364,268, Ensemble AUC=0.8958
+
+=== Triage Budget q = 50% ===
+  Policy Random (q=0.50): test fast N=59,183 (0.501), fraud capture=0.503
+  [Random (q=0.50)] Per-seed Cost=$390,670, Ensemble Cost=$384,336, Ensemble AUC=0.9014
+  Policy Amount-Top (q=0.50): test fast N=58,992 (0.499), fraud capture=0.496
+  [Amount-Top (q=0.50)] Per-seed Cost=$376,584, Ensemble Cost=$371,890, Ensemble AUC=0.8996
+  Policy Uncertainty-Top (q=0.50): test fast N=64,911 (0.550), fraud capture=0.618
+  [Uncertainty-Top (q=0.50)] Per-seed Cost=$371,434, Ensemble Cost=$364,590, Ensemble AUC=0.8985
+  Policy RT-DCT Expected-Loss (q=0.50): test fast N=63,330 (0.536), fraud capture=0.924
+  [RT-DCT Expected-Loss (q=0.50)] Per-seed Cost=$362,583, Ensemble Cost=$359,314, Ensemble AUC=0.9018
+
+=== Triage Budget q = 75% ===
+  Policy Random (q=0.75): test fast N=88,637 (0.750), fraud capture=0.750
+  [Random (q=0.75)] Per-seed Cost=$373,093, Ensemble Cost=$367,457, Ensemble AUC=0.9057
+  Policy Amount-Top (q=0.75): test fast N=89,381 (0.757), fraud capture=0.682
+  [Amount-Top (q=0.75)] Per-seed Cost=$372,971, Ensemble Cost=$369,557, Ensemble AUC=0.9073
+  Policy Uncertainty-Top (q=0.75): test fast N=92,575 (0.784), fraud capture=0.672
+  [Uncertainty-Top (q=0.75)] Per-seed Cost=$369,347, Ensemble Cost=$368,718, Ensemble AUC=0.9046
+  Policy RT-DCT Expected-Loss (q=0.75): test fast N=91,376 (0.774), fraud capture=0.983
+  [RT-DCT Expected-Loss (q=0.75)] Per-seed Cost=$367,109, Ensemble Cost=$362,517, Ensemble AUC=0.9091
+
+Verifying B=20 sequential vs. joblib parallel paired bootstrap determinism...
+[PASS] B=20 sequential vs. parallel bitwise identical.
+
+Running B=10,000 paired clustered bootstrap...
+
+=== SIDE-BY-SIDE ESTIMATOR SUMMARY ===
+                    condition  n_fast_test  per_seed_cost_mean  ensemble_cost  ensemble_auc
+                No-Fraud-Hist            0       399147.635417   396936.18750      0.884162
+             D=30d (Standard)            0       407340.802083   401704.18750      0.883326
+     D=30d (Recency-Weighted)            0       409161.541667   409021.37500      0.882120
+              Random (q=0.10)        11714       404187.697917   403494.21875      0.885427
+          Amount-Top (q=0.10)        11574       388476.802083   385596.12500      0.885005
+     Uncertainty-Top (q=0.10)        14580       382794.697917   375841.93750      0.885267
+RT-DCT Expected-Loss (q=0.10)        13154       378069.645833   370869.53125      0.887540
+              Random (q=0.25)        29493       403528.927083   402367.96875      0.892202
+          Amount-Top (q=0.25)        29109       377128.447917   372844.00000      0.891245
+     Uncertainty-Top (q=0.25)        35253       371419.375000   370972.37500      0.889807
+RT-DCT Expected-Loss (q=0.25)        32977       368598.713542   364267.62500      0.895827
+              Random (q=0.50)        59183       390669.729167   384336.18750      0.901357
+          Amount-Top (q=0.50)        58992       376583.541667   371889.68750      0.899552
+     Uncertainty-Top (q=0.50)        64911       371434.489583   364590.06250      0.898452
+RT-DCT Expected-Loss (q=0.50)        63330       362582.885417   359313.78125      0.901819
+              Random (q=0.75)        88637       373093.125000   367457.12500      0.905712
+          Amount-Top (q=0.75)        89381       372971.187500   369557.37500      0.907264
+     Uncertainty-Top (q=0.75)        92575       369346.958333   368717.53125      0.904641
+RT-DCT Expected-Loss (q=0.75)        91376       367108.802083   362517.25000      0.909067
+
+=== 10K PAIRED BOOTSTRAP (ENSEMBLE ESTIMATOR) ===
+                                      comparison  d_auc_pt  d_auc_ci_low  d_auc_ci_high  p_val_auc  d_pr_pt    d_cost_pt  d_cost_ci_low  d_cost_ci_high  p_val_cost  per_seed_cost_diff
+RT-DCT Expected-Loss (q=0.10) vs Random (q=0.10)  0.002113     -0.001893       0.006582     0.3222 0.022073 -32624.68750  -49192.748437   -18694.796875      0.0000       -26118.052083
+  RT-DCT Expected-Loss (q=0.10) vs No-Fraud-Hist  0.003378     -0.000910       0.007938     0.1224 0.030059 -26066.65625  -41696.190625   -12955.590625      0.0002       -21077.989583
+            Amount-Top (q=0.10) vs No-Fraud-Hist  0.000842     -0.001226       0.003145     0.4376 0.009351 -11340.06250  -23362.024219     -929.016797      0.0316       -10670.833333
+       Uncertainty-Top (q=0.10) vs No-Fraud-Hist  0.001105     -0.001505       0.003704     0.4064 0.022438 -21094.25000  -37081.099219    -8592.934375      0.0002       -16352.937500
+RT-DCT Expected-Loss (q=0.25) vs Random (q=0.25)  0.003625     -0.000922       0.007934     0.1164 0.023433 -38100.34375  -62098.871094   -16785.235547      0.0002       -34930.213542
+  RT-DCT Expected-Loss (q=0.25) vs No-Fraud-Hist  0.011664      0.006807       0.017315     0.0000 0.043031 -32668.56250  -52573.081250   -16383.933594      0.0000       -30548.921875
+            Amount-Top (q=0.25) vs No-Fraud-Hist  0.007082      0.003561       0.011468     0.0000 0.018011 -24092.18750  -38015.125000   -12155.130469      0.0000       -22019.187500
+       Uncertainty-Top (q=0.25) vs No-Fraud-Hist  0.005645      0.002019       0.009909     0.0016 0.027699 -25963.81250  -44579.760156   -11059.581250      0.0002       -27728.260417
+RT-DCT Expected-Loss (q=0.50) vs Random (q=0.50)  0.000462     -0.004228       0.004639     0.8108 0.015681 -25022.40625  -42743.870312   -10454.239453      0.0000       -28086.843750
+  RT-DCT Expected-Loss (q=0.50) vs No-Fraud-Hist  0.017657      0.012043       0.024435     0.0000 0.050125 -37622.40625  -58959.568750   -20295.128516      0.0000       -36564.750000
+            Amount-Top (q=0.50) vs No-Fraud-Hist  0.015390      0.010119       0.021684     0.0000 0.033150 -25046.50000  -40261.771094   -12251.417578      0.0000       -22564.093750
+       Uncertainty-Top (q=0.50) vs No-Fraud-Hist  0.014290      0.009166       0.020378     0.0000 0.036971 -32346.12500  -51334.892969   -16487.366406      0.0000       -27713.145833
+RT-DCT Expected-Loss (q=0.75) vs Random (q=0.75)  0.003355      0.001493       0.005375     0.0008 0.005345  -4939.87500  -14192.091797     2419.821094      0.2224        -5984.322917
+  RT-DCT Expected-Loss (q=0.75) vs No-Fraud-Hist  0.024905      0.018182       0.033038     0.0000 0.051776 -34418.93750  -53227.461719   -19130.557031      0.0000       -32038.833333
+            Amount-Top (q=0.75) vs No-Fraud-Hist  0.023102      0.016594       0.030897     0.0000 0.049424 -27378.81250  -44460.389844   -13763.214063      0.0000       -26176.447917
+       Uncertainty-Top (q=0.75) vs No-Fraud-Hist  0.020479      0.014478       0.027669     0.0000 0.038707 -28218.65625  -45190.193750   -14367.088281      0.0000       -29800.677083
+    D=30d (Recency-Weighted) vs D=30d (Standard) -0.001206     -0.004692       0.001999     0.4894 0.007872   7317.18750   -5258.019531    21327.532031      0.2638         1820.739583
+       D=30d (Recency-Weighted) vs No-Fraud-Hist -0.002043     -0.005212       0.000838     0.1752 0.005715  12085.18750    -853.206250    27030.902344      0.0696        10013.906250
+
+=== FAST-CHANNEL COST GRID & BREAK-EVEN ($0 to $10) ===
+                                      comparison  n_fast_m1  n_fast_m2  delta_n_fast  gross_saving_pt  gross_saving_ci_low  gross_saving_ci_high  breakeven_c_fast_pt  breakeven_c_fast_ci_low  breakeven_c_fast_ci_high  net_saving_c_0.00  net_saving_c_0.25  net_saving_c_0.50  net_saving_c_1.00  net_saving_c_2.00  net_saving_c_5.00  net_saving_c_10.00
+RT-DCT Expected-Loss (q=0.10) vs Random (q=0.10)      13154      11714          1440      32624.68750         18694.796875          49192.748437            22.656033                12.982498                 34.161631        32624.68750        32264.68750        31904.68750        31184.68750        29744.68750        25424.68750         18224.68750
+  RT-DCT Expected-Loss (q=0.10) vs No-Fraud-Hist      13154          0         13154      26066.65625         12955.590625          41696.190625             1.981652                 0.984916                  3.169849        26066.65625        22778.15625        19489.65625        12912.65625         -241.34375       -39703.34375       -105473.34375
+RT-DCT Expected-Loss (q=0.25) vs Random (q=0.25)      32977      29493          3484      38100.34375         16785.235547          62098.871094            10.935805                 4.817806                 17.824016        38100.34375        37229.34375        36358.34375        34616.34375        31132.34375        20680.34375          3260.34375
+  RT-DCT Expected-Loss (q=0.25) vs No-Fraud-Hist      32977          0         32977      32668.56250         16383.933594          52573.081250             0.990647                 0.496829                  1.594235        32668.56250        24424.31250        16180.06250         -308.43750       -33285.43750      -132216.43750       -297101.43750
+RT-DCT Expected-Loss (q=0.50) vs Random (q=0.50)      63330      59183          4147      25022.40625         10454.239453          42743.870312             6.033857                 2.520916                 10.307179        25022.40625        23985.65625        22948.90625        20875.40625        16728.40625         4287.40625        -16447.59375
+  RT-DCT Expected-Loss (q=0.50) vs No-Fraud-Hist      63330          0         63330      37622.40625         20295.128516          58959.568750             0.594069                 0.320466                  0.930990        37622.40625        21789.90625         5957.40625       -25707.59375       -89037.59375      -279027.59375       -595677.59375
+RT-DCT Expected-Loss (q=0.75) vs Random (q=0.75)      91376      88637          2739       4939.87500         -2419.821094          14192.091797             1.803532                -0.883469                  5.181487         4939.87500         4255.12500         3570.37500         2200.87500         -538.12500        -8755.12500        -22450.12500
+  RT-DCT Expected-Loss (q=0.75) vs No-Fraud-Hist      91376          0         91376      34418.93750         19130.557031          53227.461719             0.376674                 0.209361                  0.582510        34418.93750        11574.93750       -11269.06250       -56957.06250      -148333.06250      -422461.06250       -879341.06250
+
+Completed in 13830.7s.
