@@ -28,6 +28,7 @@ pip install -r requirements.txt
 │   ├── run_embargo_controls.py              # Table 2: 3-way training-set embargo & random-drop controls
 │   ├── run_multimodel_393.py                # Table 3: LightGBM & CatBoost generalization
 │   ├── run_risk_targeted_triage.py          # Tables 4 & 5: RT-DCT triage & $0-$10 fast-channel cost grid
+│   ├── run_noisy_channel_sensitivity.py     # Table 4: Noisy/incomplete fast-channel sensitivity (70% resp, 5% noise)
 │   ├── compute_holm_families.py             # Holm-Bonferroni adjustment across Families A-D
 │   ├── run_paysim_latency_validation.py     # Appendix Table A.1: Synthetic PaySim negative control
 │   ├── test_leakage_unit_test.py            # Zero-leakage assertion suite (Gate 1 & Gate 2)
@@ -68,7 +69,7 @@ Note on prediction files (`out/predictions/*.npz`): `code/run_bootstrap_10k_unif
 | **Table 1 (Continuous Latency Decay, XGBoost)** | `code/run_fine_grained_latency_sweep.py`, `code/run_bootstrap_10k_unified.py` | `fine_grained_latency_summary_unified.csv`, `fine_grained_latency_bootstrap_10k_unified.csv` |
 | **Table 2 (3-Way Embargo & Random-Drop Controls)** | `code/run_embargo_controls.py` | `embargo_controls_summary.csv`, `embargo_controls_results.csv`, `embargo_controls_bootstrap_10k.csv` |
 | **Table 3 (LightGBM & CatBoost Generalization)** | `code/run_multimodel_393.py` | `multimodel_393_summary.csv`, `multimodel_393_results.csv`, `multimodel_393_bootstrap_10k.csv` |
-| **Table 4 (RT-DCT Triage & Baselines)** | `code/run_risk_targeted_triage.py` | `risk_targeted_triage_summary.csv`, `risk_targeted_triage_results.csv`, `risk_targeted_triage_bootstrap_10k.csv` |
+| **Table 4 (RT-DCT Triage & Baselines)** | `code/run_risk_targeted_triage.py`, `code/run_noisy_channel_sensitivity.py` | `risk_targeted_triage_summary.csv`, `risk_targeted_triage_results.csv`, `risk_targeted_triage_bootstrap_10k.csv`, `noisy_channel_sensitivity_summary.csv`, `noisy_channel_sensitivity_bootstrap_10k.csv` |
 | **Table 5 (Fast-Channel Cost Grid & Break-Even)** | `code/run_risk_targeted_triage.py` | `risk_targeted_triage_cost_grid.csv` |
 | **Holm-Bonferroni Families A-D** | `code/compute_holm_families.py` | `holm_bonferroni_all_families.csv` |
 | **Appendix Table A.1 (PaySim Negative Control)** | `code/run_paysim_latency_validation.py` | `paysim_latency_summary.csv`, `paysim_latency_results.csv`, `paysim_latency_bootstrap_1k.csv` |
@@ -94,8 +95,9 @@ python code/run_embargo_controls.py
 # 4. Multi-model generalization across LightGBM and CatBoost (Table 3)
 python code/run_multimodel_393.py
 
-# 5. Risk-Targeted Dual-Channel Triage and fast-channel cost grid (Tables 4 & 5)
+# 5. Risk-Targeted Dual-Channel Triage, noisy-channel check & cost grid (Tables 4 & 5)
 python code/run_risk_targeted_triage.py
+python code/run_noisy_channel_sensitivity.py
 
 # 6. Holm-Bonferroni adjustment across experimental families A-D
 python code/compute_holm_families.py

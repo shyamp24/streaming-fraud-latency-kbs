@@ -1,0 +1,6 @@
+Routed fast test N=13,154, responded (70%) N=9,195, flipped (5%) N=487
+Noisy RT-DCT (q=0.10, 70% Resp / 5% Noise): Per-seed Cost=$392,570 +/- 3,537, Ensemble Cost=$388,469, Ensemble AUC=0.8846
+  vs No-Fraud-Hist: dCost=$-8,467 [$-17,703, $647], p=0.0680
+  vs Random (q=0.10): dCost=$-15,025 [$-24,387, $-6,453], p=0.0004
+  vs RT-DCT (q=0.10, Perfect): dCost=$17,599 [$6,750, $30,895], p=0.0004
+Completed in 2816.7s

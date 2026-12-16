@@ -1,0 +1,2 @@
+condition,n_routed_test,n_responded_test,n_flipped_test,per_seed_auc_mean,per_seed_auc_std,per_seed_cost_mean,per_seed_cost_std,tau_bar,ensemble_auc,ensemble_pr,ensemble_cost
+"RT-DCT (q=0.10, 70% Resp / 5% Noise)",13154,9195,487,0.8835115351049985,4.195482561145814e-05,392570.40625,3536.7390023166554,0.4535016835016836,0.8845846631718604,0.5081533314587975,388468.75
