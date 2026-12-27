@@ -1,7 +1,7 @@
-# When Does History Help? Verification Latency, Training Embargo Recency Loss, and Risk-Targeted Triage in Streaming Fraud Detection
+# When Does History Help? Verification Latency, Training Embargo Recency Loss, and Risk-Targeted Triage in E-Commerce Streaming Fraud Detection
 
 Reproduction code, zero-leakage unit tests, and saved experimental outputs for the manuscript:
-**"When Does History Help? Verification Latency, Training Embargo Recency Loss, and Risk-Targeted Triage in Streaming Fraud Detection"** (*Information Sciences*, Elsevier).
+**"When Does History Help? Verification Latency, Training Embargo Recency Loss, and Risk-Targeted Triage in E-Commerce Streaming Fraud Detection"** (*Electronic Commerce Research and Applications*, Elsevier).
 
 ## Overview
 This repository evaluates the effect of ground-truth verification delay ($D$) and positional lag ($k$) on longitudinal account features in streaming payment fraud detection using the IEEE-CIS benchmark (590,540 chronological transactions; 70% train, 10% validation, 20% test), alongside three-way training-set embargo controls, multi-model checks (XGBoost, LightGBM, CatBoost), Risk-Targeted Dual-Channel Triage (RT-DCT) with fast-channel cost grids, and a synthetic PaySim negative control.
